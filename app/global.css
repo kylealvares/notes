@@ -2,14 +2,43 @@
 @import 'fumadocs-ui/css/neutral.css';
 @import 'fumadocs-ui/css/preset.css';
 
-html {
-  scrollbar-gutter: stable;
+/* ==========================================================================
+   1. Base & Fumadocs Overrides
+   ========================================================================== */
+
+@layer base {
+  html {
+    scrollbar-gutter: stable;
+  }
+
+  html > body[data-scroll-locked] {
+    margin-right: 0px !important;
+    --removed-body-scroll-bar-size: 0px !important;
+  }
 }
 
-html > body[data-scroll-locked] {
-  margin-right: 0px !important;
-  --removed-body-scroll-bar-size: 0px !important;
+/* ==========================================================================
+   2. Animations & Motion Preferences
+   ========================================================================== */
+
+@keyframes theology-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 }
+
+.animate-theology-in {
+  animation: theology-enter 2000ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ==========================================================================
+   3. Optional CSS Fallback Grainy Background (remove if unused)
+   ========================================================================== */
 
 .uxp-grainy-bg {
   --mouse-x: 50%;
@@ -71,29 +100,12 @@ html > body[data-scroll-locked] {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .animate-theology-in,
   .uxp-grainy-bg::before {
     animation: none;
   }
-}
 
-@keyframes theology-enter {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 8px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-.animate-theology-in {
-  animation: theology-enter 2000ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@media (prefers-reduced-motion: reduce) {
   .animate-theology-in {
-    animation: none;
     opacity: 1;
     transform: none;
   }
