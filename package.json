@@ -9,6 +9,7 @@
     "types:check": "next typegen && tsc --noEmit"
   },
   "dependencies": {
+    "@fumadocs-editor/ui": "^0.8.1",
     "cn": "^0.5.2",
     "fumadocs-core": "16.20.4",
     "fumadocs-mdx": "16.1.1",
